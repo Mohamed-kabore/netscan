@@ -1,0 +1,50 @@
+# Lab de test pour NetScan : un petit réseau isolé 172.30.0.0/24
+# avec plusieurs "machines" et un conteneur scanner sur le même réseau.
+#
+#   docker compose up -d --build                 # démarrer le lab
+#   docker compose run --rm scanner              # lancer le scan
+#   docker compose down                          # tout arrêter
+#
+# Aucun port n'est publié sur ton Mac : le lab reste invisible depuis l'extérieur.
+
+name: netscan-lab
+
+networks:
+  lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+services:
+  legacy:            # vieux serveur : FTP, SSH, Telnet
+    build: ./legacy
+    networks: { lab: { ipv4_address: 172.30.0.10 } }
+
+  web:               # serveur web
+    image: nginx:alpine
+    networks: { lab: { ipv4_address: 172.30.0.20 } }
+
+  database:          # base de données MySQL
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: labpassword
+    networks: { lab: { ipv4_address: 172.30.0.30 } }
+
+  cache:             # Redis sans mot de passe (mauvaise pratique classique)
+    image: redis:7-alpine
+    command: ["redis-server", "--protected-mode", "no"]
+    networks: { lab: { ipv4_address: 172.30.0.40 } }
+
+  nosql:             # MongoDB sans authentification
+    image: mongo:7
+    networks: { lab: { ipv4_address: 172.30.0.50 } }
+
+  scanner:           # NetScan lui-même, branché sur le réseau du lab
+    image: python:3.13-alpine
+    working_dir: /app
+    volumes:
+      - ..:/app
+    networks: { lab: { ipv4_address: 172.30.0.100 } }
+    profiles: ["scan"]
+    command: ["python", "-m", "netscan", "172.30.0.0/24", "-p", "1-1024,3306,6379,8080,27017", "-o", "reports/lab"]

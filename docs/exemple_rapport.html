@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Rapport NetScan - 172.30.0.0/24</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:2rem;background:#f6f7f9;color:#1d2330}
+ h1{margin-bottom:.2rem} .meta{color:#5b6475;margin-bottom:1.5rem}
+ .cards{display:flex;gap:1rem;margin-bottom:2rem}
+ .card{background:#fff;border-radius:10px;padding:1rem 1.5rem;box-shadow:0 1px 3px #0001}
+ .card b{display:block;font-size:1.8rem}
+ .host{background:#fff;border-radius:10px;padding:1rem 1.5rem;margin-bottom:1rem;box-shadow:0 1px 3px #0001}
+ table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid #e5e7eb}
+ th{background:#f0f2f5} .risk{color:#b42318;font-weight:600} code{color:#475467}
+</style></head><body>
+<h1>Rapport NetScan</h1>
+<div class="meta">Cible : <b>172.30.0.0/24</b> · Ports testés : 1028 · Date : 2026-12-13T00:16:41 · Durée : 20.35s</div>
+<div class="cards">
+ <div class="card"><b>6</b>hôtes actifs</div>
+ <div class="card"><b>4</b>ports ouverts</div>
+ <div class="card"><b class="risk">2</b>ports à risque</div>
+</div>
+<div class='host'><h3>172.30.0.1 <code>(172.30.0.1)</code></h3><p>Aucun port ouvert parmi ceux testés.</p></div>
+<div class='host'><h3>172.30.0.20 <code>(netscan-lab-web-1.netscan-lab_lab)</code></h3><table><tr><th>Port</th><th>Service</th><th>Bannière</th><th>Risque</th></tr><tr><td>80/tcp</td><td>http</td><td><code>HTTP/1.1 200 OK</code></td><td class='risk'></td></tr></table></div>
+<div class='host'><h3>172.30.0.30 <code>(netscan-lab-database-1.netscan-lab_lab)</code></h3><table><tr><th>Port</th><th>Service</th><th>Bannière</th><th>Risque</th></tr><tr><td>3306/tcp</td><td>mysql</td><td><code>8.4.13</code></td><td class='risk'></td></tr></table></div>
+<div class='host'><h3>172.30.0.40 <code>(netscan-lab-cache-1.netscan-lab_lab)</code></h3><table><tr><th>Port</th><th>Service</th><th>Bannière</th><th>Risque</th></tr><tr><td>6379/tcp</td><td>redis</td><td><code></code></td><td class='risk'>Redis souvent sans authentification</td></tr></table></div>
+<div class='host'><h3>172.30.0.50 <code>(netscan-lab-nosql-1.netscan-lab_lab)</code></h3><table><tr><th>Port</th><th>Service</th><th>Bannière</th><th>Risque</th></tr><tr><td>27017/tcp</td><td>mongodb</td><td><code></code></td><td class='risk'>MongoDB souvent sans authentification</td></tr></table></div>
+<div class='host'><h3>172.30.0.100 <code>(26cf899ca9f3)</code></h3><p>Aucun port ouvert parmi ceux testés.</p></div>
+<p class="meta">Généré par NetScan. Scanner uniquement des réseaux dont vous avez l'autorisation.</p>
+</body></html>
